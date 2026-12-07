@@ -1,6 +1,7 @@
 import { EnvConfig } from "./envConfig";
 import { ExpressService } from "./api/expressService";
 import routes from "./routes";
+import { setupSwagger } from "./swagger";
 
 //https://cloudnweb.dev/2019/09/building-a-production-ready-node-js-app-with-typescript-and-docker/
 
@@ -15,6 +16,8 @@ async function main() {
 
     const expressService = new ExpressService()
     const app = expressService.config(config);
+
+    setupSwagger(app);
 
     app.use(routes);
 
